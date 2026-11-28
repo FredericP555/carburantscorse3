@@ -12,15 +12,58 @@ let interco=intercoCatalog[0][0], intercoCompare='Corse';
 const comparisonNode=()=>intercoCompare==='Corse'?{name:'Corse',prices:D.fuels[fuel].regions.Corse}:D.fuels[fuel].intercos[intercoCompare];
 const totalSeries=current=>totalScope==='all'?current.total_all:current.total;
 let fuel='Gazole', selected=D.dates.length-1;
-const nf=(v,d=2)=>new Intl.NumberFormat('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+const numberFormats=new Map();
+const nf=(v,d=2)=>{if(!numberFormats.has(d))numberFormats.set(d,new Intl.NumberFormat('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}));return numberFormats.get(d).format(v);};
 const sign=(v,d=2)=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v),d);
-const dayLabel=(s,long=false)=>new Date(s+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:long?'long':'short',...(long?{year:'numeric'}:{})});
+const dateFormats=[new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short'}),new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric'})];
+const dayLabel=(s,long=false)=>{const d=new Date(s+'T12:00:00');return Number.isNaN(d.getTime())?'Invalid Date':dateFormats[Number(long)].format(d);};
 const movement=v=>v>0?'up':v<0?'down':'flat';
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mobileChart=()=>typeof window.matchMedia==='function'&&window.matchMedia('(max-width:760px)').matches;
 const baseOptions={responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:'#183c3a',padding:12,titleFont:{size:11},bodyFont:{size:11},displayColors:true}},layout:{padding:{right:8,top:8}},scales:{x:{grid:{display:false},border:{display:false},ticks:{maxTicksLimit:6,maxRotation:0,color:'#72817a',font:{size:10},callback:function(value){return dayLabel(D.dates[value]);}}},y:{border:{display:false},grid:{color:'#e6e6dd'},ticks:{color:'#72817a',font:{size:10}}}}};
 const cursor={id:'selectedDay',afterDatasetsDraw(chart){const {ctx,chartArea,scales}=chart;if(!chartArea)return;const x=scales.x.getPixelForValue(selected);if(x<chartArea.left||x>chartArea.right)return;ctx.save();ctx.setLineDash([3,5]);ctx.strokeStyle='#8c9c88';ctx.beginPath();ctx.moveTo(x,chartArea.top);ctx.lineTo(x,chartArea.bottom);ctx.stroke();ctx.restore();}};
-function makeChart(id, datasets, unit, provisional=false){const options=structuredClone(baseOptions);options.plugins.tooltip.enabled=!mobileChart();options.scales.x.ticks.callback=function(value){return dayLabel(D.dates[value]);};options.scales.y.title={display:true,text:unit==='€'?'€/L TTC':'c€/L hors TVA',color:'#183c3a',font:{size:12,weight:'bold'}};options.scales.y.ticks.maxTicksLimit=6;options.scales.y.ticks.callback=v=>nf(v,unit==='€'?3:2)+(unit==='€'?' €':'');options.plugins.tooltip.callbacks={title:items=>dayLabel(D.dates[items[0].dataIndex],true),label:ctx=>`${ctx.dataset.label} : ${nf(ctx.parsed.y,unit==='€'?3:2)} ${unit==='€'?'€/L TTC':'c€/L hors TVA'}${provisional?' · diagnostic':''}`};options.onClick=(event,elements,chart)=>{let i=elements[0]?.index;if(i===undefined){const rect=chart.canvas.getBoundingClientRect();const e=event.native;if(e)i=Math.round(chart.scales.x.getValueForPixel(e.clientX-rect.left));}if(Number.isInteger(i)&&i>=0&&i<D.dates.length)setDay(i);};return new Chart($(id),{type:'line',data:{labels:D.dates,datasets},options,plugins:[cursor]});}
+// One selected date for all readouts, with vertical page scrolling left to the browser.
+function bindChartScrub(chart){
+ const canvas=chart.canvas;
+ if(!canvas||typeof canvas.addEventListener!=='function')return;
+ canvas.style.touchAction='pan-y pinch-zoom';
+ let gesture=null;
+ function indexAt(event,clamp=false){
+  const rect=canvas.getBoundingClientRect(),area=chart.chartArea,scale=chart.scales?.x;
+  if(!area||!scale||!rect.width||!rect.height)return null;
+  const x=(event.clientX-rect.left)*chart.width/rect.width;
+  const y=(event.clientY-rect.top)*chart.height/rect.height;
+  if(!clamp&&(x<area.left||x>area.right||y<area.top||y>area.bottom))return null;
+  const i=Math.round(scale.getValueForPixel(Math.max(area.left,Math.min(area.right,x))));
+  return Number.isFinite(i)?Math.max(scale.min??0,Math.min(scale.max??D.dates.length-1,i)):null;
+ }
+ function choose(event,clamp=false){
+  const i=indexAt(event,clamp);
+  if(Number.isInteger(i)&&i!==selected)setDay(i);
+ }
+ canvas.addEventListener('pointerdown',event=>{
+  if(event.isPrimary===false||event.pointerType==='mouse'||indexAt(event)===null)return;
+  gesture={id:event.pointerId,x:event.clientX,y:event.clientY,axis:null};
+ });
+ canvas.addEventListener('pointermove',event=>{
+  if(event.isPrimary===false)return;
+  if(event.pointerType==='mouse'){choose(event);return;}
+  if(!gesture||gesture.id!==event.pointerId)return;
+  const dx=Math.abs(event.clientX-gesture.x),dy=Math.abs(event.clientY-gesture.y);
+  if(!gesture.axis&&Math.max(dx,dy)>=6)gesture.axis=dx>dy?'x':'y';
+  if(gesture.axis==='x')choose(event,true);
+ });
+ canvas.addEventListener('pointerup',event=>{
+  if(!gesture||gesture.id!==event.pointerId)return;
+  if(gesture.axis==='x')choose(event,true);
+  else if(!gesture.axis)choose(event);
+  gesture=null;
+ });
+ const cancel=event=>{if(gesture?.id===event.pointerId)gesture=null;};
+ canvas.addEventListener('pointercancel',cancel);
+ canvas.addEventListener('lostpointercapture',cancel);
+}
+function makeChart(id, datasets, unit, provisional=false){const options=structuredClone(baseOptions);options.plugins.tooltip.enabled=!mobileChart();options.events=['mousemove','mouseout','click'];options.scales.x.ticks.callback=function(value){return dayLabel(D.dates[value]);};options.scales.y.title={display:true,text:unit==='€'?'€/L TTC':'c€/L hors TVA',color:'#183c3a',font:{size:12,weight:'bold'}};options.scales.y.ticks.maxTicksLimit=6;options.scales.y.ticks.callback=v=>nf(v,unit==='€'?3:2)+(unit==='€'?' €':'');options.plugins.tooltip.callbacks={title:items=>dayLabel(D.dates[items[0].dataIndex],true),label:ctx=>`${ctx.dataset.label} : ${nf(ctx.parsed.y,unit==='€'?3:2)} ${unit==='€'?'€/L TTC':'c€/L hors TVA'}${provisional?' · diagnostic':''}`};options.onClick=(event,elements,chart)=>{let i=elements[0]?.index;if(i===undefined){const rect=chart.canvas.getBoundingClientRect();const e=event.native;if(e)i=Math.round(chart.scales.x.getValueForPixel(e.clientX-rect.left));}if(Number.isInteger(i)&&i>=0&&i<D.dates.length&&i!==selected)setDay(i);};const chart=new Chart($(id),{type:'line',data:{labels:D.dates,datasets},options,plugins:[cursor]});bindChartScrub(chart);return chart;}
 function line(label,color,dashed=false){return {label,data:[],borderColor:color,backgroundColor:color,borderWidth:2,pointRadius:0,pointHoverRadius:4,pointHitRadius:14,tension:.15,borderDash:dashed?[5,4]:[],spanGaps:false};}
 // Functions cannot be structured-cloned. Keep cloning to serializable options and restore callbacks.
 delete baseOptions.scales.x.ticks.callback;

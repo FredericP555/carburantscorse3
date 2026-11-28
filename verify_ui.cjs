@@ -7,7 +7,7 @@ for(const m of html.matchAll(/id="([^"]+)"/g))elements[m[1]]=element();
 const buttons=(key,values)=>values.map(value=>({...element(),dataset:{[key]:value}}));
 const fuels=buttons('fuel',['Gazole','SP95']),brands=buttons('brand',['Total','ENI']),scopes=buttons('totalScope',['all','traditional']),gapTaxes=buttons('gapTax',['ttc','ht']),brandTaxes=buttons('brandTax',['ttc','ht']);
 let blob,download;
-const context={console,structuredClone,Intl,Date,setTimeout,Blob,URL:{createObjectURL:b=>{blob=b;return 'blob:test'},revokeObjectURL(){}},document:{getElementById:id=>{if(!elements[id])throw Error('Missing DOM element: '+id);return elements[id]},querySelectorAll:q=>q==='[data-fuel]'?fuels:q==='[data-brand]'?brands:q==='[data-total-scope]'?scopes:q==='[data-gap-tax]'?gapTaxes:q==='[data-brand-tax]'?brandTaxes:[],createElement:()=>({click(){download=this.download}})},Chart:function(e,options){this.data=options.data;this.options=options.options;this.update=()=>{};charts.push(this)}};
+const context={console,structuredClone,Intl,Date,setTimeout,Blob,URL:{createObjectURL:b=>{blob=b;return 'blob:test'},revokeObjectURL(){}},document:{getElementById:id=>{if(!elements[id])throw Error('Missing DOM element: '+id);return elements[id]},querySelectorAll:q=>q==='[data-fuel]'?fuels:q==='[data-brand]'?brands:q==='[data-total-scope]'?scopes:q==='[data-gap-tax]'?gapTaxes:q==='[data-brand-tax]'?brandTaxes:[],createElement:()=>({...element(),click(){download=this.download}})},Chart:function(e,options){this.data=options.data;this.options=options.options;this.update=()=>{};this.width=400;this.height=100;this.chartArea={left:20,right:20+(options.data.labels.length-1)*5,top:10,bottom:90};this.scales={x:{min:0,max:options.data.labels.length-1,getValueForPixel:x=>(x-20)/5}};this.canvas={...element(),style:{},getBoundingClientRect:()=>({left:0,top:0,width:400,height:100}),parentElement:{insertAdjacentElement:(_where,panel)=>{this.canvas.panel=panel}}};charts.push(this)}};
 context.window=context;vm.createContext(context);
 for(const file of ['data.js','app.js'])vm.runInContext(fs.readFileSync(path.join(root,'maquette/dist',file),'utf8'),context);
 const assert=(x,msg)=>{if(!x)throw Error(msg)};
@@ -161,6 +161,36 @@ async function main(){
  assert(elements['interco-compare-price'].innerHTML==='—'&&elements['interco-compare-change'].innerHTML==='—','missing comparison is not zero');
  elements.date.onchange({target:{value:data.start}});assert(elements['interco-change'].innerHTML==='—','first day has no previous day');
  Object.assign(node,saved);elements.date.onchange({target:{value:oldEnd}});
+
+ // Native pointer events must update the selected day before pointerup.
+ for(const [ci,chart] of charts.entries()){
+  const pointer=(type,x,y,kind='touch')=>chart.canvas['on'+type]({pointerId:1,pointerType:kind,isPrimary:true,clientX:x,clientY:y});
+  const min=chart.options.scales.x.min??0;
+  const at=i=>20+i*5;
+  const first=Math.min(n-2,min+1),second=Math.min(n-1,first+3);
+  if(second<=first)continue;
+  const last=Math.min(n-1,second+2);
+  chart.scales.x.min=min;
+  elements.date.onchange({target:{value:data.end}});
+  pointer('pointerdown',at(first),30);
+  pointer('pointermove',at(second),31);
+  assert(elements.date.value===data.dates[second],'chart '+ci+' updates while finger moves');
+  assert(chart.data.datasets[0].pointRadius[second]===4,'selected point follows finger');
+  assert(chart.canvas.panel.innerHTML.includes(new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric'}).format(new Date(data.dates[second]+'T12:00:00'))),'readout updates before release');
+  pointer('pointerup',at(second),31);
+  assert(elements.date.value===data.dates[second],'release preserves day');
+  pointer('pointerdown',at(first),30);
+  pointer('pointermove',at(first)+1,65);
+  pointer('pointercancel',at(first),65);
+  assert(elements.date.value===data.dates[second],'vertical scroll does not select a day');
+  pointer('pointerdown',at(first),30);
+  pointer('pointerup',at(first),30);
+  assert(elements.date.value===data.dates[first],'tap selects day');
+  pointer('pointermove',at(last),30,'mouse');
+  assert(elements.date.value===data.dates[last],'mouse hover updates day');
+  assert(chart.canvas.style.touchAction==='pan-y pinch-zoom','vertical scroll and pinch zoom allowed');
+ }
+ elements.date.onchange({target:{value:data.end}});
  console.log('UI bindings, date range, Total Access scopes/ENI, SP95/E10, history table and Total, ENI and SP95/E10 CSV exports verified.');
 }
 main().catch(e=>{console.error(e);process.exitCode=1});

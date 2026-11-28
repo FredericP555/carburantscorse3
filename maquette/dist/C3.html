@@ -119,7 +119,7 @@
 <div class="timeline"><span>1 OCT.</span><input id="day-range" aria-label="Parcourir les journées du suivi" type="range" min="0" max="57" value="57"><span>27 NOV.</span></div>
 <section class="metrics with-reference" id="daily-metrics" aria-label="Chiffres de la journée" aria-live="polite"><article><span class="metric-label">Prix moyen en Corse<span class="label-detail">Prix TTC</span></span><div class="metric-body"><strong id="metric-price"></strong><small id="metric-price-date"></small></div></article><article><span class="metric-label">Évolution depuis le 1<sup>er</sup> octobre<span class="label-detail">Variation du prix moyen corse · TTC</span></span><div class="metric-body"><strong id="metric-change"></strong></div></article><article><span class="metric-label">Écart Corse − Bouches-du-Rhône<span class="label-detail">Réseau traditionnel des Bouches-du-Rhône · hors TVA</span></span><div class="metric-body"><strong id="metric-gap"></strong><small>Positif : Corse plus chère · négatif : Corse moins chère</small></div></article><article id="october-reference"><span class="metric-label">Évolution depuis le 30 octobre 2026<span class="label-detail">Gazole · prix TTC</span></span><div class="metric-body"><dl class="reference-changes"><div><dt>Corse</dt><dd id="reference-corse">—</dd></div><div><dt>12 autres régions</dt><dd id="reference-regions">—</dd></div></dl><small>Moyenne régionale à poids égal</small></div></article></section>
 <div class="overview-grid">
-<section class="panel" id="corse-panel"><div class="panel-heading"><div><span class="section-number">01 — Le prix payé</span><h2>Le <span class="fuel-name">gazole</span> en Corse</h2></div></div><p class="panel-subtitle">Prix moyen journalier · toutes les stations retenues en Corse</p><div class="chart-wrap"><canvas id="corse-chart" role="img" aria-label="Évolution quotidienne du prix TTC en Corse"></canvas></div><div class="chart-footer"><span><i class="dot corse"></i>Corse</span><span>Cliquez sur une journée pour l’examiner</span></div><details class="data-details"><summary>Voir les valeurs jour par jour</summary><div class="table-scroll"><table><caption class="sr-only">Prix moyens TTC quotidiens en Corse</caption><thead><tr><th>Date</th><th>Prix TTC</th><th>Depuis la veille</th></tr></thead><tbody id="corse-values"></tbody></table></div></details><p class="source-note">Prix issus des déclarations officielles · stations sélectionnées selon des critères de fiabilité</p></section>
+<section class="panel" id="corse-panel"><div class="panel-heading"><div><span class="section-number">01 — Le prix payé</span><h2>Le <span class="fuel-name">gazole</span> en Corse</h2></div></div><p class="panel-subtitle">Prix moyen journalier · toutes les stations retenues en Corse</p><div class="chart-wrap"><canvas id="corse-chart" role="img" aria-label="Évolution quotidienne du prix TTC en Corse"></canvas></div><div class="chart-footer"><span><i class="dot corse"></i>Corse</span><span>Glissez ou survolez pour parcourir les journées</span></div><details class="data-details"><summary>Voir les valeurs jour par jour</summary><div class="table-scroll"><table><caption class="sr-only">Prix moyens TTC quotidiens en Corse</caption><thead><tr><th>Date</th><th>Prix TTC</th><th>Depuis la veille</th></tr></thead><tbody id="corse-values"></tbody></table></div></details><p class="source-note">Prix issus des déclarations officielles · stations sélectionnées selon des critères de fiabilité</p></section>
 <section class="panel ranking-panel"><div class="panel-heading"><div><span class="section-number">02 — Les 13 régions</span><h2>Le classement du jour</h2></div></div><p class="panel-subtitle"><span id="ranking-date"></span> · <span class="fuel-name">gazole</span> TTC</p><table class="ranking"><caption class="sr-only">Régions classées du prix le plus élevé au plus bas</caption><thead><tr><th class="sr-only">Rang</th><th>Région</th><th title="Variation par rapport à la veille">Variation<br>depuis la veille<small>c€/L</small></th><th style="font:600 12px/1.35 Arial,sans-serif;text-align:right;white-space:nowrap;padding-left:14px;min-width:76px">Prix TTC<br><span style="font-size:11px;font-weight:400">€/L</span></th></tr></thead><tbody id="ranking-body"></tbody></table><button id="open-history" class="text-button">Voir le tableau des 58 journées ↗</button><p class="source-note">Classement sur les valeurs publiées à 0,001 €/L · ex æquo conservés</p></section>
 </div>
 
@@ -1926,15 +1926,58 @@ let interco=intercoCatalog[0][0], intercoCompare='Corse';
 const comparisonNode=()=>intercoCompare==='Corse'?{name:'Corse',prices:D.fuels[fuel].regions.Corse}:D.fuels[fuel].intercos[intercoCompare];
 const totalSeries=current=>totalScope==='all'?current.total_all:current.total;
 let fuel='Gazole', selected=D.dates.length-1;
-const nf=(v,d=2)=>new Intl.NumberFormat('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+const numberFormats=new Map();
+const nf=(v,d=2)=>{if(!numberFormats.has(d))numberFormats.set(d,new Intl.NumberFormat('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}));return numberFormats.get(d).format(v);};
 const sign=(v,d=2)=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v),d);
-const dayLabel=(s,long=false)=>new Date(s+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:long?'long':'short',...(long?{year:'numeric'}:{})});
+const dateFormats=[new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short'}),new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric'})];
+const dayLabel=(s,long=false)=>{const d=new Date(s+'T12:00:00');return Number.isNaN(d.getTime())?'Invalid Date':dateFormats[Number(long)].format(d);};
 const movement=v=>v>0?'up':v<0?'down':'flat';
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mobileChart=()=>typeof window.matchMedia==='function'&&window.matchMedia('(max-width:760px)').matches;
 const baseOptions={responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:'#183c3a',padding:12,titleFont:{size:11},bodyFont:{size:11},displayColors:true}},layout:{padding:{right:8,top:8}},scales:{x:{grid:{display:false},border:{display:false},ticks:{maxTicksLimit:6,maxRotation:0,color:'#72817a',font:{size:10},callback:function(value){return dayLabel(D.dates[value]);}}},y:{border:{display:false},grid:{color:'#e6e6dd'},ticks:{color:'#72817a',font:{size:10}}}}};
 const cursor={id:'selectedDay',afterDatasetsDraw(chart){const {ctx,chartArea,scales}=chart;if(!chartArea)return;const x=scales.x.getPixelForValue(selected);if(x<chartArea.left||x>chartArea.right)return;ctx.save();ctx.setLineDash([3,5]);ctx.strokeStyle='#8c9c88';ctx.beginPath();ctx.moveTo(x,chartArea.top);ctx.lineTo(x,chartArea.bottom);ctx.stroke();ctx.restore();}};
-function makeChart(id, datasets, unit, provisional=false){const options=structuredClone(baseOptions);options.plugins.tooltip.enabled=!mobileChart();options.scales.x.ticks.callback=function(value){return dayLabel(D.dates[value]);};options.scales.y.title={display:true,text:unit==='€'?'€/L TTC':'c€/L hors TVA',color:'#183c3a',font:{size:12,weight:'bold'}};options.scales.y.ticks.maxTicksLimit=6;options.scales.y.ticks.callback=v=>nf(v,unit==='€'?3:2)+(unit==='€'?' €':'');options.plugins.tooltip.callbacks={title:items=>dayLabel(D.dates[items[0].dataIndex],true),label:ctx=>`${ctx.dataset.label} : ${nf(ctx.parsed.y,unit==='€'?3:2)} ${unit==='€'?'€/L TTC':'c€/L hors TVA'}${provisional?' · diagnostic':''}`};options.onClick=(event,elements,chart)=>{let i=elements[0]?.index;if(i===undefined){const rect=chart.canvas.getBoundingClientRect();const e=event.native;if(e)i=Math.round(chart.scales.x.getValueForPixel(e.clientX-rect.left));}if(Number.isInteger(i)&&i>=0&&i<D.dates.length)setDay(i);};return new Chart($(id),{type:'line',data:{labels:D.dates,datasets},options,plugins:[cursor]});}
+// One selected date for all readouts, with vertical page scrolling left to the browser.
+function bindChartScrub(chart){
+ const canvas=chart.canvas;
+ if(!canvas||typeof canvas.addEventListener!=='function')return;
+ canvas.style.touchAction='pan-y pinch-zoom';
+ let gesture=null;
+ function indexAt(event,clamp=false){
+  const rect=canvas.getBoundingClientRect(),area=chart.chartArea,scale=chart.scales?.x;
+  if(!area||!scale||!rect.width||!rect.height)return null;
+  const x=(event.clientX-rect.left)*chart.width/rect.width;
+  const y=(event.clientY-rect.top)*chart.height/rect.height;
+  if(!clamp&&(x<area.left||x>area.right||y<area.top||y>area.bottom))return null;
+  const i=Math.round(scale.getValueForPixel(Math.max(area.left,Math.min(area.right,x))));
+  return Number.isFinite(i)?Math.max(scale.min??0,Math.min(scale.max??D.dates.length-1,i)):null;
+ }
+ function choose(event,clamp=false){
+  const i=indexAt(event,clamp);
+  if(Number.isInteger(i)&&i!==selected)setDay(i);
+ }
+ canvas.addEventListener('pointerdown',event=>{
+  if(event.isPrimary===false||event.pointerType==='mouse'||indexAt(event)===null)return;
+  gesture={id:event.pointerId,x:event.clientX,y:event.clientY,axis:null};
+ });
+ canvas.addEventListener('pointermove',event=>{
+  if(event.isPrimary===false)return;
+  if(event.pointerType==='mouse'){choose(event);return;}
+  if(!gesture||gesture.id!==event.pointerId)return;
+  const dx=Math.abs(event.clientX-gesture.x),dy=Math.abs(event.clientY-gesture.y);
+  if(!gesture.axis&&Math.max(dx,dy)>=6)gesture.axis=dx>dy?'x':'y';
+  if(gesture.axis==='x')choose(event,true);
+ });
+ canvas.addEventListener('pointerup',event=>{
+  if(!gesture||gesture.id!==event.pointerId)return;
+  if(gesture.axis==='x')choose(event,true);
+  else if(!gesture.axis)choose(event);
+  gesture=null;
+ });
+ const cancel=event=>{if(gesture?.id===event.pointerId)gesture=null;};
+ canvas.addEventListener('pointercancel',cancel);
+ canvas.addEventListener('lostpointercapture',cancel);
+}
+function makeChart(id, datasets, unit, provisional=false){const options=structuredClone(baseOptions);options.plugins.tooltip.enabled=!mobileChart();options.events=['mousemove','mouseout','click'];options.scales.x.ticks.callback=function(value){return dayLabel(D.dates[value]);};options.scales.y.title={display:true,text:unit==='€'?'€/L TTC':'c€/L hors TVA',color:'#183c3a',font:{size:12,weight:'bold'}};options.scales.y.ticks.maxTicksLimit=6;options.scales.y.ticks.callback=v=>nf(v,unit==='€'?3:2)+(unit==='€'?' €':'');options.plugins.tooltip.callbacks={title:items=>dayLabel(D.dates[items[0].dataIndex],true),label:ctx=>`${ctx.dataset.label} : ${nf(ctx.parsed.y,unit==='€'?3:2)} ${unit==='€'?'€/L TTC':'c€/L hors TVA'}${provisional?' · diagnostic':''}`};options.onClick=(event,elements,chart)=>{let i=elements[0]?.index;if(i===undefined){const rect=chart.canvas.getBoundingClientRect();const e=event.native;if(e)i=Math.round(chart.scales.x.getValueForPixel(e.clientX-rect.left));}if(Number.isInteger(i)&&i>=0&&i<D.dates.length&&i!==selected)setDay(i);};const chart=new Chart($(id),{type:'line',data:{labels:D.dates,datasets},options,plugins:[cursor]});bindChartScrub(chart);return chart;}
 function line(label,color,dashed=false){return {label,data:[],borderColor:color,backgroundColor:color,borderWidth:2,pointRadius:0,pointHoverRadius:4,pointHitRadius:14,tension:.15,borderDash:dashed?[5,4]:[],spanGaps:false};}
 // Functions cannot be structured-cloned. Keep cloning to serializable options and restore callbacks.
 delete baseOptions.scales.x.ticks.callback;
