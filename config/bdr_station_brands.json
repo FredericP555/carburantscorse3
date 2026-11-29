@@ -1026,7 +1026,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-08-31",
-      "verified_at": "2026-08-31T08:05:56.369558+00:00"
+      "verified_at": "2026-11-29T07:58:13.800094+00:00",
+      "last_seen": "2026-11-21",
+      "brand_valid_from": "2026-09-08",
+      "classification_unresolved": false,
+      "brand_history": []
     },
     "13122001": {
       "enseigne": "TotalEnergies",
@@ -3177,5 +3181,5 @@
       "brand_history": []
     }
   },
-  "generated_at": "2026-10-31T06:38:19.507788+00:00"
+  "generated_at": "2026-11-29T07:58:13.800094+00:00"
 }
