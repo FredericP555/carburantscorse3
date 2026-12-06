@@ -48,7 +48,7 @@ class YearRolloverTests(unittest.TestCase):
         with patch.object(sys,'argv',['run_current.py','--run','yearcheck','--end','2027-01-02','--collect']),patch.object(run_current.subprocess,'run') as run:
             run_current.main()
         commands=[item.args[0] for item in run.call_args_list]
-        ufip=next(command for command in commands if any('fetch_ufip.py' in str(part) for part in command))
+        ufip=next(command for command in commands if any('ufip_continuity.py' in str(part) for part in command) and 'collect' in command)
         self.assertEqual(ufip[ufip.index('--start')+1],'2026-01-01')
         self.assertEqual(ufip[ufip.index('--end')+1],'2027-01-02')
         scripts=[Path(command[2]).name for command in commands]

@@ -76,6 +76,10 @@ def main():
                         tmp=destination/(source.name+'.tmp');shutil.copyfile(source,tmp);tmp.replace(destination/source.name)
             tmp=ROOT/'maquette/C3.html.tmp';shutil.copyfile(work/'maquette/C3.html',tmp);tmp.replace(ROOT/'maquette/C3.html')
             tmp=ROOT/'data/current.json.tmp';shutil.copyfile(work/'data/current.json',tmp);tmp.replace(ROOT/'data/current.json')
+            # The cache is promoted only after the same validation gate as the public data.
+            cache=work/'data/ufip_cache.json'
+            if cache.exists():
+                tmp=ROOT/'data/ufip_cache.json.tmp';shutil.copyfile(cache,tmp);tmp.replace(ROOT/'data/ufip_cache.json')
         (artifacts/'result.json').write_text(json.dumps({'target':target,'applied':a.apply,'validated':True},indent=2),encoding='utf8')
         print('C3 validated; '+('local files updated' if a.apply else 'dry run only; visible data unchanged'))
 
