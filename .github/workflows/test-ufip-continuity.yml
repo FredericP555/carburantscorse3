@@ -4,6 +4,7 @@ on:
     branches: ['test/c3-ufip-continuity']
 permissions:
   contents: read
+  actions: read
 jobs:
   audit:
     if: github.repository == 'FredericP555/carburantscorse3' && github.ref == 'refs/heads/test/c3-ufip-continuity'
@@ -29,6 +30,13 @@ jobs:
         run: |
           target=$(python -c 'import json; print(json.load(open("data/current.json"))["end"])')
           python -B daily_refresh.py --run "audit${{ github.run_id }}" --target "$target"
+          git diff --exit-code -- data maquette config
+      - name: Replay archived station data with a simulated R2 crossing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47634102139 --repo "$GITHUB_REPOSITORY" --name c3-evidence-run47634102139attempt1 --dir "$RUNNER_TEMP/c3-archive"
+          python -B test_ufip_archive.py "$RUNNER_TEMP/c3-archive"
           git diff --exit-code -- data maquette config
       - name: Preserve audit evidence
         if: always()

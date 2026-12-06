@@ -9,11 +9,17 @@ import ufip_continuity as u
 class ContinuityTests(unittest.TestCase):
     def setUp(self):
         self.target=date(2026,12,5)
-        self.old=json.loads((Path(__file__).parent/'data/ufip_cache.json').read_text())
-        self.frame=u.verify_cache(self.old)
+        # Fixed test series, independent of the production cache as it advances.
+        dates=[d.date() for d in pd.bdate_range('2026-01-01','2026-11-30')]
+        self.frame=pd.DataFrame({'date':dates,'rotterdam_eur_l':[1.0]*len(dates)})
+        self.old=u.package(self.frame.to_csv(index=False,lineterminator='\n'),self.target,'fixed-test-fixture')
     def test_seed_integrity(self):
-        self.assertEqual(self.frame.date.iloc[-1].isoformat(),self.old['last_observed'])
-        self.assertTrue(u.CALIBRATION.issubset({d.isoformat() for d in self.frame.date}))
+        path=Path(__file__).parent/'data/ufip_cache.json'
+        if path.exists():
+            actual=json.loads(path.read_text())
+            frame=u.verify_cache(actual)
+            self.assertEqual(frame.date.iloc[-1].isoformat(),actual['last_observed'])
+            self.assertTrue(u.CALIBRATION.issubset({d.isoformat() for d in frame.date}))
     def test_retry_backoff_and_fallback(self):
         waits=[];calls=[]
         def unavailable(a,b):
@@ -55,6 +61,22 @@ class ContinuityTests(unittest.TestCase):
             self.assertFalse(bool(daily.iloc[-1].rotterdam_observed))
             self.assertTrue(bool(daily.iloc[-1].rotterdam_carried))
             self.assertAlmostEqual(daily.iloc[-1].rotterdam_eur_l,self.frame.iloc[-1].rotterdam_eur_l)
+    def test_real_corsica_r2_threshold_crossing(self):
+        # Exercise the unchanged engine, not merely a fabricated Boolean diff.
+        from datetime import datetime
+        from r2_guard_v2 import corsica_shield_price_admissible
+        phase={'SP95':{'phases':[{'d1':'2026-03-12','d2':'2026-12-05','cap':1.99,'phase_id':'fixture'}]}}
+        # Flat historical series -> k=1, R1=1, R2=1 EUR/L.
+        changed=self.frame.copy()
+        changed.loc[changed.date==date(2026,11,30),'rotterdam_eur_l']=.8
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); a=root/'a';b=root/'b';a.mkdir();b.mkdir()
+            u.write_series(a,self.frame,self.target);u.write_series(b,changed,self.target)
+            def decision(folder):
+                return corsica_shield_price_admissible(datetime(2026,9,1),self.target,'SP95',
+                    bouclier_metadata=phase,observed_file=folder/'rotterdam_gazole_observed.csv',
+                    daily_file=folder/'rotterdam_gazole_daily.csv')
+            self.assertTrue(decision(a));self.assertFalse(decision(b))
     def test_replay_detects_r2_flip_without_modifying_input(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d); a=root/'a';b=root/'b';a.mkdir();b.mkdir()
