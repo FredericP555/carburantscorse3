@@ -1,6 +1,6 @@
 {
   "schema": "a4c-corsica-station-brands-v2",
-  "generated_at": "2026-11-26T06:38:22.979057+00:00",
+  "generated_at": "2026-12-06T09:38:42.965456+00:00",
   "source": {
     "station_ids": "official annual fuel-price stock already used by the A4C update",
     "enseigne": "official prix-carburants.gouv.fr station detail HTML",
@@ -957,8 +957,11 @@
       "brand_source": "officiel",
       "active": false,
       "first_seen": "2026-09-07",
-      "last_seen": "2026-09-07",
-      "verified_at": "2026-09-07T07:57:01.564006+00:00"
+      "last_seen": "2026-12-04",
+      "verified_at": "2026-12-06T09:38:42.965456+00:00",
+      "brand_valid_from": "2026-09-08",
+      "classification_unresolved": false,
+      "brand_history": []
     },
     "20214003": {
       "enseigne": "ENI",
@@ -1532,8 +1535,11 @@
       "brand_source": "officiel",
       "active": true,
       "first_seen": "2026-09-07",
-      "last_seen": "2026-09-07",
-      "verified_at": "2026-09-07T07:57:01.564006+00:00"
+      "last_seen": "2026-12-03",
+      "verified_at": "2026-12-06T09:38:42.965456+00:00",
+      "brand_valid_from": "2026-09-08",
+      "classification_unresolved": false,
+      "brand_history": []
     },
     "20290002": {
       "enseigne": "TotalEnergies",
