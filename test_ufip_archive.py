@@ -29,7 +29,8 @@ def main(folder):
         u.audit(run,target)
         report=json.loads((out/'ufip_replay.json').read_text())
         assert report['mode']=='compared' and report['alert'] and not report['historical_rewrite'],report
-        assert report['regional']['eligibility_changes']>0 and report['territorial']['eligibility_changes']>0,report
+        # Independent audit of the archived trace predicts exactly 59 flips per engine.
+        assert report['regional']['eligibility_changes']==59 and report['territorial']['eligibility_changes']==59,report
         assert (u.ROOT/'data/current.json').read_bytes()==before
         print('ARCHIVED R2 CROSSING AUDIT:',json.dumps(report))
     finally:

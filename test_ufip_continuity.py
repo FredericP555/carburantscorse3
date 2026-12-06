@@ -65,7 +65,7 @@ class ContinuityTests(unittest.TestCase):
         # Exercise the unchanged engine, not merely a fabricated Boolean diff.
         from datetime import datetime
         from r2_guard_v2 import corsica_shield_price_admissible
-        phase={'SP95':{'phases':[{'d1':'2026-03-12','d2':'2026-12-05','cap':1.99,'phase_id':'fixture'}]}}
+        phase={'SP95':{'ranges':[{'d1':'2026-03-12','d2':'2026-12-05'}],'phases':[{'d1':'2026-03-12','d2':'2026-12-05','cap':1.99,'phase_id':'fixture'}]}}
         # Flat historical series -> k=1, R1=1, R2=1 EUR/L.
         changed=self.frame.copy()
         changed.loc[changed.date==date(2026,11,30),'rotterdam_eur_l']=.8
