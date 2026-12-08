@@ -2329,10 +2329,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-08",
-      "last_seen": "2026-09-08",
-      "verified_at": "2026-09-08T01:38:38.280708+00:00",
+      "last_seen": "2026-12-07",
+      "verified_at": "2026-12-08T06:38:08.084680+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13500012": {
       "enseigne": "TotalEnergies Access",
@@ -2437,10 +2438,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-08",
-      "last_seen": "2026-09-08",
-      "verified_at": "2026-09-08T01:38:38.280708+00:00",
+      "last_seen": "2026-12-01",
+      "verified_at": "2026-12-08T06:38:08.084680+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13560003": {
       "enseigne": "Indépendant sans enseigne",
@@ -2473,10 +2475,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-08",
-      "last_seen": "2026-09-08",
-      "verified_at": "2026-09-08T01:38:38.280708+00:00",
+      "last_seen": "2026-12-05",
+      "verified_at": "2026-12-08T06:38:08.084680+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13570001": {
       "enseigne": "Intermarché Contact",
@@ -2940,10 +2943,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-08",
-      "last_seen": "2026-09-08",
-      "verified_at": "2026-09-08T01:38:38.280708+00:00",
+      "last_seen": "2026-12-05",
+      "verified_at": "2026-12-08T06:38:08.084680+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13750006": {
       "enseigne": "Système U",
@@ -3036,10 +3040,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-08",
-      "last_seen": "2026-09-08",
-      "verified_at": "2026-09-08T01:38:38.280708+00:00",
+      "last_seen": "2026-12-07",
+      "verified_at": "2026-12-08T06:38:08.084680+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13800011": {
       "enseigne": "Auchan",
@@ -3201,5 +3206,5 @@
       "brand_history": []
     }
   },
-  "generated_at": "2026-12-07T06:38:20.478390+00:00"
+  "generated_at": "2026-12-08T06:38:08.084680+00:00"
 }
