@@ -303,16 +303,29 @@
       "classification_unresolved": false
     },
     "13010001": {
-      "enseigne": "Auchan",
+      "enseigne": "Auchan hypermarché",
       "segment": "gms_lowcost",
       "detail": "gms",
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T12:33:10.793275+00:00",
-      "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "last_seen": "2026-12-12",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
+      "brand_valid_from": "2026-12-13",
+      "brand_history": [
+        {
+          "enseigne": "Auchan",
+          "segment": "gms_lowcost",
+          "detail": "gms",
+          "classification_source": "auto",
+          "brand_source": "officiel",
+          "valid_from": "2026-09-14",
+          "valid_to": "2026-12-12",
+          "verified_at": "2026-09-14T12:33:10.793275+00:00",
+          "classification_unresolved": false
+        }
+      ],
+      "classification_unresolved": false
     },
     "13010005": {
       "enseigne": "Esso Express",
@@ -321,10 +334,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T12:33:10.793275+00:00",
+      "last_seen": "2026-12-10",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13010011": {
       "enseigne": "TotalEnergies Access",
@@ -333,10 +347,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T12:33:10.793275+00:00",
+      "last_seen": "2026-12-12",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13011003": {
       "enseigne": "Avia",
@@ -357,10 +372,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T12:33:10.793275+00:00",
+      "last_seen": "2026-12-12",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13011018": {
       "enseigne": "Intermarché",
@@ -369,10 +385,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T12:33:10.793275+00:00",
+      "last_seen": "2026-12-08",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13011019": {
       "enseigne": "Indépendant sans enseigne",
@@ -393,10 +410,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T12:33:10.793275+00:00",
+      "last_seen": "2026-12-09",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13011023": {
       "enseigne": "Indépendant sans enseigne",
@@ -417,22 +435,36 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T12:33:10.793275+00:00",
+      "last_seen": "2026-12-12",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13011026": {
-      "enseigne": "Auchan",
+      "enseigne": "Auchan hypermarché",
       "segment": "gms_lowcost",
       "detail": "gms",
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T12:33:10.793275+00:00",
-      "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "last_seen": "2026-12-10",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
+      "brand_valid_from": "2026-12-13",
+      "brand_history": [
+        {
+          "enseigne": "Auchan",
+          "segment": "gms_lowcost",
+          "detail": "gms",
+          "classification_source": "auto",
+          "brand_source": "officiel",
+          "valid_from": "2026-09-14",
+          "valid_to": "2026-12-12",
+          "verified_at": "2026-09-14T12:33:10.793275+00:00",
+          "classification_unresolved": false
+        }
+      ],
+      "classification_unresolved": false
     },
     "13011027": {
       "enseigne": "Carrefour Contact",
@@ -441,10 +473,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T12:33:10.793275+00:00",
+      "last_seen": "2026-11-27",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13011028": {
       "enseigne": "Carrefour Contact",
@@ -453,10 +486,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T12:33:10.793275+00:00",
+      "last_seen": "2026-12-09",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13012016": {
       "enseigne": "Intermarché",
@@ -465,10 +499,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T12:33:10.793275+00:00",
+      "last_seen": "2026-12-12",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13012022": {
       "enseigne": "TotalEnergies Access",
@@ -477,22 +512,36 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T12:33:10.793275+00:00",
+      "last_seen": "2026-12-12",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13012024": {
-      "enseigne": "Auchan",
+      "enseigne": "Auchan supermarché",
       "segment": "gms_lowcost",
       "detail": "gms",
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T12:33:10.793275+00:00",
-      "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "last_seen": "2026-12-12",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
+      "brand_valid_from": "2026-12-13",
+      "brand_history": [
+        {
+          "enseigne": "Auchan",
+          "segment": "gms_lowcost",
+          "detail": "gms",
+          "classification_source": "auto",
+          "brand_source": "officiel",
+          "valid_from": "2026-09-14",
+          "valid_to": "2026-12-12",
+          "verified_at": "2026-09-14T12:33:10.793275+00:00",
+          "classification_unresolved": false
+        }
+      ],
+      "classification_unresolved": false
     },
     "13012025": {
       "enseigne": "Esso",
@@ -501,10 +550,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T12:33:10.793275+00:00",
+      "last_seen": "2026-12-05",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13012028": {
       "enseigne": "Carrefour Market",
@@ -513,10 +563,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T12:33:10.793275+00:00",
+      "last_seen": "2026-12-07",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13012029": {
       "enseigne": "Intermarché",
@@ -525,10 +576,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T12:33:10.793275+00:00",
+      "last_seen": "2026-12-11",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13013002": {
       "enseigne": "Esso Express",
@@ -537,10 +589,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T18:12:23.911095+00:00",
+      "last_seen": "2026-12-10",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13013003": {
       "enseigne": "Esso",
@@ -549,10 +602,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T18:12:23.911095+00:00",
+      "last_seen": "2026-12-11",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13013011": {
       "enseigne": "GAROUCHA",
@@ -587,10 +641,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T18:12:23.911095+00:00",
+      "last_seen": "2026-12-12",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13013016": {
       "enseigne": "TotalEnergies Access",
@@ -599,10 +654,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T18:12:23.911095+00:00",
+      "last_seen": "2026-12-12",
+      "verified_at": "2026-12-13T06:41:24.969405+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13013017": {
       "enseigne": "TotalEnergies Access",
@@ -3206,5 +3262,5 @@
       "brand_history": []
     }
   },
-  "generated_at": "2026-12-08T06:38:08.084680+00:00"
+  "generated_at": "2026-12-13T06:41:24.969405+00:00"
 }
