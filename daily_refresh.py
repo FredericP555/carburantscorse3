@@ -39,8 +39,8 @@ def resolve_ufip_source(requested="configured", configured=""):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--target');p.add_argument('--run',required=True);p.add_argument('--apply',action='store_true');p.add_argument('--ufip-reference',action='store_true',help='Legacy experimental dry run only');p.add_argument('--ufip-source',choices=['direct','reference','configured'],default=None);a=p.parse_args()
     if a.ufip_reference and (a.apply or a.ufip_source is not None):p.error('Experimental UFIP reference is dry-run only; --apply and --ufip-source forbidden')
-    source='reference' if a.ufip_reference else resolve_ufip_source(a.ufip_source or 'configured',os.environ.get('C3_UFIP_SOURCE',''))
-    print('C3 UFIP source:',source)
+    ufip_source='reference' if a.ufip_reference else resolve_ufip_source(a.ufip_source or 'configured',os.environ.get('C3_UFIP_SOURCE',''))
+    print('C3 UFIP source:',ufip_source)
     if not a.run.isalnum():raise ValueError('Invalid run identifier')
     target=a.target or expected_date().isoformat()
     current=json.loads((ROOT/'data/current.json').read_text(encoding='utf8'))
@@ -62,7 +62,7 @@ def main():
         artifacts.mkdir(parents=True,exist_ok=True)
         validated=False
         try:
-            options=['--ufip-reference'] if source=='reference' else []
+            options=['--ufip-reference'] if ufip_source=='reference' else []
             subprocess.run([sys.executable,'-B',str(work/'run_current.py'),'--run',a.run,'--end',target,'--collect',*options],check=True,env=env)
             subprocess.run([sys.executable,'-B',str(work/'verify_mockup.py')],check=True,env=env)
             subprocess.run(['node',str(work/'verify_ui.cjs')],check=True,env=env)
@@ -70,10 +70,10 @@ def main():
         finally:
             # Keep diagnostics even when a download or validation fails.
             for folder in ('sources/runs','outputs/runs'):
-                source=work/folder/a.run
-                if source.exists():shutil.copytree(source,artifacts/Path(folder).parts[0],dirs_exist_ok=True)
+                evidence_dir=work/folder/a.run
+                if evidence_dir.exists():shutil.copytree(evidence_dir,artifacts/Path(folder).parts[0],dirs_exist_ok=True)
             if validated:shutil.copyfile(work/'data/current.json',artifacts/'candidate.json')
-            (artifacts/'result.json').write_text(json.dumps({'target':target,'applied':False,'validated':validated,'ufip_source':source},indent=2),encoding='utf8')
+            (artifacts/'result.json').write_text(json.dumps({'target':target,'applied':False,'validated':validated,'ufip_source':ufip_source},indent=2),encoding='utf8')
         if a.apply:
             # Use only the already built, checked artifact; no fresh calculation in promotion.
             for name in ('bdr_station_brands.json','corse_station_brands.json'):
@@ -82,16 +82,16 @@ def main():
                 shutil.copyfile(work/'config'/name,tmp);tmp.replace(destination)
             for folder in ('maquette/dist',):
                 destination=ROOT/folder;destination.mkdir(parents=True,exist_ok=True)
-                for source in (work/folder).iterdir():
-                    if source.is_file():
-                        tmp=destination/(source.name+'.tmp');shutil.copyfile(source,tmp);tmp.replace(destination/source.name)
+                for page_file in (work/folder).iterdir():
+                    if page_file.is_file():
+                        tmp=destination/(page_file.name+'.tmp');shutil.copyfile(page_file,tmp);tmp.replace(destination/page_file.name)
             tmp=ROOT/'maquette/C3.html.tmp';shutil.copyfile(work/'maquette/C3.html',tmp);tmp.replace(ROOT/'maquette/C3.html')
             tmp=ROOT/'data/current.json.tmp';shutil.copyfile(work/'data/current.json',tmp);tmp.replace(ROOT/'data/current.json')
             # The cache is promoted only after the same validation gate as the public data.
             cache=work/'data/ufip_cache.json'
             if cache.exists():
                 tmp=ROOT/'data/ufip_cache.json.tmp';shutil.copyfile(cache,tmp);tmp.replace(ROOT/'data/ufip_cache.json')
-        (artifacts/'result.json').write_text(json.dumps({'target':target,'applied':a.apply,'validated':True,'ufip_source':source},indent=2),encoding='utf8')
+        (artifacts/'result.json').write_text(json.dumps({'target':target,'applied':a.apply,'validated':True,'ufip_source':ufip_source},indent=2),encoding='utf8')
         print('C3 validated; '+('local files updated' if a.apply else 'dry run only; visible data unchanged'))
 
 if __name__=='__main__':main()

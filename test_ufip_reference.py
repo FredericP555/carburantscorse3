@@ -156,6 +156,52 @@ class ReferenceTests(unittest.TestCase):
                 self.assertEqual(result["ufip_source"],source)
                 self.assertEqual((sandbox/"data/current.json").read_text(),'{"end":"2026-12-12"}')
 
+    def test_successful_refresh_keeps_source_identity_in_evidence_and_promotion(self):
+        root=Path(__file__).resolve().parent
+        for source in ("reference","direct"):
+            for apply in (False,True):
+                with self.subTest(source=source,apply=apply), tempfile.TemporaryDirectory(dir=root,prefix="reference-success-") as directory:
+                    sandbox=Path(directory)
+                    for folder in ("assets","config","data","engine","maquette"):
+                        (sandbox/folder).mkdir()
+                    original='{"end":"2026-12-12"}'
+                    candidate='{"end":"2026-12-13"}'
+                    (sandbox/"data/current.json").write_text(original)
+                    (sandbox/"verify_ui.cjs").write_text("")
+                    run="success"
+                    def simulate(args, **kwargs):
+                        if Path(args[2]).name!="run_current.py":
+                            return
+                        work=Path(args[2]).parent
+                        self.assertEqual("--ufip-reference" in args,source=="reference")
+                        (work/"data/current.json").write_text(candidate)
+                        (work/"data/ufip_cache.json").write_text("candidate cache")
+                        for name in ("bdr_station_brands.json","corse_station_brands.json"):
+                            (work/"config"/name).write_text("{}")
+                        (work/"maquette/dist").mkdir()
+                        (work/"maquette/dist/index.html").write_text("candidate page")
+                        (work/"maquette/C3.html").write_text("candidate page")
+                        for folder in ("sources","outputs"):
+                            evidence=work/folder/"runs"/run
+                            evidence.mkdir(parents=True)
+                            (evidence/"proof.txt").write_text(folder)
+                    argv=["daily_refresh.py","--run",run,"--target",self.target.isoformat(),"--ufip-source",source]
+                    if apply:
+                        argv.append("--apply")
+                    with patch.object(daily,"ROOT",sandbox),patch.object(daily,"expected_date",return_value=self.target),patch("sys.argv",argv),patch.object(daily.subprocess,"run",side_effect=simulate),patch.dict("os.environ",{"C3_UFIP_SOURCE":""}):
+                        daily.main()
+                    artifacts=sandbox/"automation-artifacts"/run
+                    result=json.loads((artifacts/"result.json").read_text())
+                    self.assertEqual(result["ufip_source"],source)
+                    self.assertTrue(result["validated"])
+                    self.assertEqual(result["applied"],apply)
+                    self.assertEqual((artifacts/"sources/proof.txt").read_text(),"sources")
+                    self.assertEqual((artifacts/"outputs/proof.txt").read_text(),"outputs")
+                    self.assertEqual((artifacts/"candidate.json").read_text(),candidate)
+                    self.assertEqual((sandbox/"data/current.json").read_text(),candidate if apply else original)
+                    self.assertEqual((sandbox/"data/ufip_cache.json").exists(),apply)
+                    self.assertEqual((sandbox/"maquette/dist/index.html").exists(),apply)
+
     def test_workflow_uses_reference_default_and_manual_override(self):
         root=Path(__file__).resolve().parent
         workflow=(root/".github/workflows/update-daily.yml").read_text()
