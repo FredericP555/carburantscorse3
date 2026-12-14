@@ -1,0 +1,7 @@
+# Phase 4B — Experimental C3 UFIP reference consumer
+
+Branch only; no changes to main, Cloudflare, scheduled daily update, C1 or C2. Default C3 collection is unchanged. The explicit dry-run option `daily_refresh.py --ufip-reference` uses the public C1 reference branch and rejects `--apply`. The two existing engines, R2 rules, station inputs, cache validity window and history promotion guards remain unchanged.
+
+Resolve the C1 reference branch to a commit once, read manifest and both CSVs by immutable commit, validate SHA-256, source contract, ordered dates, calibration anchors and C3 calibration, observation/carry flags and calendar. Trim observations to the requested target date and regenerate the existing C3 calendar. Preserve the reference commit and provenance in experimental evidence. No direct UFIP request in reference mode. On transport errors only, permit the existing bounded validated C3 cache; reject inconsistent data, historical revisions or missing historical observations. If a valid reference lags a newer compatible cache, use that cache with explicit status and no downgrade. The experiment requires real reference consumption, not fallback, to pass.
+
+Branch-specific CI is read-only, runs existing and new tests, performs a real full dry run, retains evidence, checks no production files changed. Phase 4C will compare both arms with identical archived station data, including R2 decisions and published series. Do not merge or activate before that audit.

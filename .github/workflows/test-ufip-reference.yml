@@ -1,0 +1,60 @@
+name: C3 experimental shared UFIP reference (phase 4B)
+on:
+  push:
+    branches: ['test/c3-ufip-reference']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: c3-ufip-reference-experiment
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.repository == 'FredericP555/carburantscorse3' && github.ref == 'refs/heads/test/c3-ufip-reference'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements.lock.txt
+      - name: Offline C3 regressions and reference consumer tests
+        run: |
+          python -B -m unittest -v test_automation test_year_rollover test_regressions test_pages_health test_collect_current test_r2_inputs test_source_coverage test_shield_prices test_total_access test_interco_daily test_ufip_continuity test_ufip_reference
+          node cloudflare/test_worker.mjs
+          node verify_ui.cjs
+      - name: Full read-only C3 dry run from real C1 reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          target=$(python -c 'import json; print(json.load(open("data/current.json"))["end"])')
+          run="refaudit${GITHUB_RUN_ID}"
+          python -B daily_refresh.py --run "$run" --target "$target" --ufip-reference
+          RUN="$run" python -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path("automation-artifacts")/os.environ["RUN"]
+          result=json.loads((root/"result.json").read_text())
+          status=json.loads((root/"outputs/ufip_status.json").read_text())
+          assert result["validated"] and not result["applied"],result
+          assert status["source"]=="c1-reference" and status["reference_status"]=="validated",status
+          print("REAL C1 REFERENCE CONSUMED:",json.dumps(status))
+          PY
+      - name: Confirm no production data, registry or page was changed
+        if: always()
+        run: git diff --exit-code -- data maquette config
+      - name: Preserve experiment evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: c3-ufip-reference-experiment-${{ github.run_id }}
+          path: automation-artifacts/
+          if-no-files-found: warn
+          retention-days: 90

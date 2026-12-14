@@ -30,7 +30,8 @@ def revalidation_seed(current,target):
     return result
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--target');p.add_argument('--run',required=True);p.add_argument('--apply',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--target');p.add_argument('--run',required=True);p.add_argument('--apply',action='store_true');p.add_argument('--ufip-reference',action='store_true');a=p.parse_args()
+    if a.ufip_reference and a.apply:p.error('Experimental UFIP reference is dry-run only; --apply forbidden')
     if not a.run.isalnum():raise ValueError('Invalid run identifier')
     target=a.target or expected_date().isoformat()
     current=json.loads((ROOT/'data/current.json').read_text(encoding='utf8'))
@@ -52,7 +53,8 @@ def main():
         artifacts.mkdir(parents=True,exist_ok=True)
         validated=False
         try:
-            subprocess.run([sys.executable,'-B',str(work/'run_current.py'),'--run',a.run,'--end',target,'--collect'],check=True,env=env)
+            options=['--ufip-reference'] if a.ufip_reference else []
+            subprocess.run([sys.executable,'-B',str(work/'run_current.py'),'--run',a.run,'--end',target,'--collect',*options],check=True,env=env)
             subprocess.run([sys.executable,'-B',str(work/'verify_mockup.py')],check=True,env=env)
             subprocess.run(['node',str(work/'verify_ui.cjs')],check=True,env=env)
             validated=True
