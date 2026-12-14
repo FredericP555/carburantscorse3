@@ -170,7 +170,7 @@ class ReferenceTests(unittest.TestCase):
                     (sandbox/"verify_ui.cjs").write_text("")
                     run="success"
                     def simulate(args, **kwargs):
-                        if Path(args[2]).name!="run_current.py":
+                        if len(args)<3 or Path(args[2]).name!="run_current.py":
                             return
                         work=Path(args[2]).parent
                         self.assertEqual("--ufip-reference" in args,source=="reference")
