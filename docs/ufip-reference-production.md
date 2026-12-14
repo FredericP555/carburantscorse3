@@ -1,0 +1,9 @@
+# C3 — Phase 4D, référentiel UFIP en production
+
+Le workflow quotidien conserve son nom, ses entrées target_date et apply, son groupe de concurrence, sa garde C3_DAILY_ENABLED, ses contrôles et la publication Pages existante. Cloudflare ne change pas.
+
+Source par défaut : référence C1, résolution du commit, vérification du contrat, des SHA-256, du calendrier et des ancrages R2. Aucun accès direct UFIP dans ce mode. Le cache C3 validé reste le secours borné à 10 jours ; les incohérences ne sont pas masquées. Le cache n'est promu qu'après les mêmes validations que les données publiques. Le mode référence ne réécrit pas les journées publiées. Les preuves conservent le commit de référence, la provenance, la source effective et le retard observé.
+
+Retour contrôlé : dans Settings → Secrets and variables → Actions → Variables du dépôt C3, définir C3_UFIP_SOURCE=direct pour reprendre l'ancien mode lors des prochains déclenchements. Retirer la variable ou la mettre à reference pour rétablir le référentiel. Un déclenchement manuel du workflow permet aussi de choisir ufip_source=direct ou reference pour une exécution. La valeur configured respecte la politique du dépôt ; les valeurs inconnues bloquent le calcul. Ne pas supprimer le cache ni réécrire les données historiques. Le retour direct n'autorise pas une perte de cotations déjà acceptées ; si UFIP est indisponible ou incomplet, les protections existantes restent applicables.
+
+Le mode expérimental --ufip-reference reste réservé à la simulation. Le mode de production --ufip-source reference passe par le mécanisme transactionnel habituel. La validation main suit la même politique de source, sans écriture publique. Le premier déclenchement réel après fusion doit confirmer la chaîne jusqu'à Pages. Le workflow automatique C1 de phase 4A doit encore être observé après une nouvelle production C1. Aucun cron supplémentaire, aucune modification C1/C2.
