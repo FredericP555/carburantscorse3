@@ -114,18 +114,23 @@ def write_series(src,frame,target):
 def dump(path,obj):
     path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 
-def collect(run,target):
+def collect(run,target,reference=False):
     src=ROOT/'sources/runs'/run; out=ROOT/'outputs/runs'/run
     src.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     path=ROOT/'data/ufip_cache.json'
     previous=json.loads(path.read_text(encoding='utf8')) if path.exists() else None
     if previous is not None: dump(out/'ufip_previous.json',previous)
     try:
-        frame,new,mode,errors=select(target,run,previous)
+        if reference:
+            from ufip_reference import select_reference
+            frame,new,mode,errors,provenance=select_reference(target,run,previous)
+        else:
+            frame,new,mode,errors=select(target,run,previous)
+            provenance={}
         write_series(src,frame,target)
         dump(out/'ufip_selected.json',new)
         report={'mode':mode,'last_observed':new['last_observed'],'lag_days':check_lag(frame,target),
-                'validated_run':new['validated_run'],'sha256':new['sha256'],'errors':errors}
+                'validated_run':new['validated_run'],'sha256':new['sha256'],'errors':errors,**provenance}
         dump(out/'ufip_status.json',report)
         # Still only in staging. Promotion is done by daily_refresh after validation.
         if mode=='fresh': dump(path,new)
@@ -226,8 +231,11 @@ def audit(run,target):
 def main():
     p=argparse.ArgumentParser();p.add_argument('action',choices=['collect','audit'])
     p.add_argument('--run',required=True);p.add_argument('--start',required=True);p.add_argument('--end',required=True)
+    p.add_argument('--reference',action='store_true',help='Experimental read-only C1 reference collection')
     a=p.parse_args()
+    if a.reference and a.action!='collect': p.error('--reference is only valid for collect')
     if not a.run.isalnum() or date.fromisoformat(a.start)!=START: raise ValueError('Invalid UFIP run or calibration start')
-    globals()[a.action](a.run,date.fromisoformat(a.end))
+    if a.action=='collect': collect(a.run,date.fromisoformat(a.end),reference=a.reference)
+    else: audit(a.run,date.fromisoformat(a.end))
 
 if __name__=='__main__': main()
