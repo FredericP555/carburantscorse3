@@ -770,10 +770,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T18:12:23.911095+00:00",
+      "last_seen": "2026-12-14",
+      "verified_at": "2026-12-15T06:38:36.242055+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13015020": {
       "enseigne": "ENI",
@@ -3273,5 +3274,5 @@
       "brand_history": []
     }
   },
-  "generated_at": "2026-12-14T06:38:25.559736+00:00"
+  "generated_at": "2026-12-15T06:38:36.242055+00:00"
 }
