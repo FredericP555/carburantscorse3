@@ -1,5 +1,7 @@
 # C3 — Suivi quotidien des carburants en Corse
 
+> **Documentation commune C1–C2–C3 :** [Architecture, historique et exploitation de l'Observatoire A4C](https://github.com/FredericP555/carburantscorse1/blob/main/docs/ARCHITECTURE_A4C.md). Ce document décrit l'architecture actuelle, les phases successives, la coordination UFIP, les procédures de secours et les preuves de validation. Les README et documents méthodologiques propres à chaque dépôt restent applicables à leurs périmètres respectifs.
+
 C3 suit les prix depuis le **1er octobre 2026**. Le site présente le gazole et le SP95 en Corse, le classement quotidien des 13 régions et les écarts avec les Bouches-du-Rhône.
 
 - Comparaisons territoriales du même carburant, toutes stations et réseau traditionnel.
