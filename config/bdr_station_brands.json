@@ -835,10 +835,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-14",
-      "verified_at": "2026-09-14T18:12:23.911095+00:00",
+      "last_seen": "2026-12-15",
+      "verified_at": "2026-12-16T06:38:31.554329+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13090020": {
       "enseigne": "ENI",
@@ -3272,7 +3273,20 @@
       "brand_valid_from": "2026-10-30",
       "classification_unresolved": false,
       "brand_history": []
+    },
+    "13920004": {
+      "enseigne": "Carrefour Market",
+      "segment": "gms_lowcost",
+      "detail": "gms",
+      "classification_source": "auto",
+      "brand_source": "officiel",
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "verified_at": "2026-12-16T06:38:31.554329+00:00",
+      "brand_valid_from": "2026-12-15",
+      "classification_unresolved": false,
+      "brand_history": []
     }
   },
-  "generated_at": "2026-12-15T06:38:36.242055+00:00"
+  "generated_at": "2026-12-16T06:38:31.554329+00:00"
 }
