@@ -41,10 +41,11 @@
       "classification_source": "correction_marque",
       "brand_source": "officiel",
       "first_seen": "2026-09-01",
-      "last_seen": "2026-09-19",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-16",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13003004": {
       "enseigne": "TotalEnergies Access",
@@ -208,10 +209,11 @@
       "classification_source": "correction_marque",
       "brand_source": "officiel",
       "first_seen": "2026-09-08",
-      "last_seen": "2026-09-16",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-15",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13008017": {
       "enseigne": "TotalEnergies Access",
@@ -233,10 +235,11 @@
       "classification_source": "correction_marque",
       "brand_source": "officiel",
       "first_seen": "2026-09-16",
-      "last_seen": "2026-09-18",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-01",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
       "brand_valid_from": "2026-09-16",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13008019": {
       "enseigne": "ENI",
@@ -284,10 +287,11 @@
       "classification_source": "correction_marque",
       "brand_source": "officiel",
       "first_seen": "2026-08-22",
-      "last_seen": "2026-09-18",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-18",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13009011": {
       "enseigne": "Intermarché",
@@ -360,10 +364,11 @@
       "classification_source": "correction_marque",
       "brand_source": "officiel",
       "first_seen": "2026-08-24",
-      "last_seen": "2026-09-18",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-17",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13011017": {
       "enseigne": "TotalEnergies Access",
@@ -719,10 +724,11 @@
       "classification_source": "correction_marque",
       "brand_source": "officiel",
       "first_seen": "2026-09-01",
-      "last_seen": "2026-09-19",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-16",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13014015": {
       "enseigne": "ENI",
@@ -855,16 +861,29 @@
       "classification_unresolved": false
     },
     "13090021": {
-      "enseigne": "Auchan",
+      "enseigne": "Auchan hypermarché",
       "segment": "gms_lowcost",
       "detail": "gms",
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-08-21",
-      "last_seen": "2026-09-19",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
-      "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "last_seen": "2026-12-17",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
+      "brand_valid_from": "2026-12-20",
+      "brand_history": [
+        {
+          "enseigne": "Auchan",
+          "segment": "gms_lowcost",
+          "detail": "gms",
+          "classification_source": "auto",
+          "brand_source": "officiel",
+          "valid_from": "2026-09-08",
+          "valid_to": "2026-12-19",
+          "verified_at": "2026-09-21T18:19:34.150864+00:00",
+          "classification_unresolved": false
+        }
+      ],
+      "classification_unresolved": false
     },
     "13100005": {
       "enseigne": "Esso Express",
@@ -873,10 +892,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-08-21",
-      "last_seen": "2026-09-20",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-18",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13100006": {
       "enseigne": "Esso Express",
@@ -885,10 +905,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-08-21",
-      "last_seen": "2026-09-19",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-19",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13100013": {
       "enseigne": "TotalEnergies Access",
@@ -897,10 +918,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-08-21",
-      "last_seen": "2026-09-20",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-19",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13100014": {
       "enseigne": "TotalEnergies Access",
@@ -909,10 +931,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-08-21",
-      "last_seen": "2026-09-20",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-19",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13100015": {
       "enseigne": "TotalEnergies Access",
@@ -921,10 +944,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-08-21",
-      "last_seen": "2026-09-20",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-19",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13100016": {
       "enseigne": "TotalEnergies",
@@ -933,10 +957,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-08-21",
-      "last_seen": "2026-09-20",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-19",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13100017": {
       "enseigne": "TotalEnergies Access",
@@ -945,10 +970,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-08-21",
-      "last_seen": "2026-09-20",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-19",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13100021": {
       "enseigne": "Indépendant sans enseigne",
@@ -969,10 +995,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-08-21",
-      "last_seen": "2026-09-18",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-18",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13110003": {
       "enseigne": "Carrefour",
@@ -981,10 +1008,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-08-21",
-      "last_seen": "2026-09-19",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-19",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13110004": {
       "enseigne": "Indépendant sans enseigne",
@@ -1005,10 +1033,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-08-21",
-      "last_seen": "2026-09-20",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-19",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13112003": {
       "enseigne": "Intermarché",
@@ -1017,10 +1046,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-08-25",
-      "last_seen": "2026-09-17",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-16",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13112005": {
       "enseigne": "Avia",
@@ -1029,10 +1059,11 @@
       "classification_source": "correction_marque",
       "brand_source": "officiel",
       "first_seen": "2026-08-25",
-      "last_seen": "2026-09-17",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-18",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13115001": {
       "enseigne": "TotalEnergies Contact",
@@ -1041,10 +1072,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-18",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-17",
+      "verified_at": "2026-12-20T06:38:33.110890+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13118001": {
       "enseigne": "Système U",
@@ -3288,5 +3320,5 @@
       "brand_history": []
     }
   },
-  "generated_at": "2026-12-16T06:38:31.554329+00:00"
+  "generated_at": "2026-12-20T06:38:33.110890+00:00"
 }
