@@ -1085,10 +1085,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-08-21",
-      "last_seen": "2026-09-15",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-10-17",
+      "verified_at": "2026-12-21T06:38:04.970550+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13120003": {
       "enseigne": "Intermarché",
@@ -1097,10 +1098,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-08-21",
-      "last_seen": "2026-09-18",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-18",
+      "verified_at": "2026-12-21T06:38:04.970550+00:00",
       "brand_valid_from": "2026-09-08",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13120005": {
       "enseigne": "Indépendant sans enseigne",
@@ -2213,10 +2215,11 @@
       "classification_source": "auto",
       "brand_source": "officiel",
       "first_seen": "2026-09-14",
-      "last_seen": "2026-09-17",
-      "verified_at": "2026-09-21T18:19:34.150864+00:00",
+      "last_seen": "2026-12-17",
+      "verified_at": "2026-12-21T06:38:04.970550+00:00",
       "brand_valid_from": "2026-09-14",
-      "brand_history": []
+      "brand_history": [],
+      "classification_unresolved": false
     },
     "13410004": {
       "enseigne": "Carrefour Contact",
@@ -3320,5 +3323,5 @@
       "brand_history": []
     }
   },
-  "generated_at": "2026-12-20T06:38:33.110890+00:00"
+  "generated_at": "2026-12-21T06:38:04.970550+00:00"
 }
